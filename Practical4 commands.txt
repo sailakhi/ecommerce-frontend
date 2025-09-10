@@ -1,0 +1,60 @@
+Practical4: Clone, Build & Run Frontend App in Docker
+
+Step1: push ecommerce-frontend into github docker-ecommerce-frontend repository
+
+
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/suneethabulla/docker-ecommerce-frontend.git
+git push -u origin main
+
+Github url: https://github.com/suneethabulla/docker-ecommerce-frontend.git
+
+
+Step2: Clone docker-ecommerce-frontend into local directory
+
+git clone https://github.com/suneethabulla/docker-ecommerce-frontend.git
+cd docker-ecommerce-frontend
+
+Step3: create Dockerfile in the project root directory
+
+Dockerfile-->
+
+1. Build stage (CI)
+2. Production stage (CD) --> deploy --> static and dynamic
+
+
+Static routing -->Dockerfile without nginx.conf
+---------------------------------------------------
+
+Step4: Build and Run
+
+docker build -t ecommerce-frontend .
+docker run -d -p 5173:80 ecommerce-frontend
+
+Step5: push docker image into dockerhub
+
+docker images
+docker tag ecommerce-frontend drsuneethabulla/ecommerce-frontend:latest
+docker push drsuneethabulla/ecommerce-frontend:latest
+
+
+
+Dynamic deployment/Routing-->Dockerfile with nginx.conf
+--------------------------------------------------
+create Dockerfile + nginx.conf in the root directory 
+
+docker build -t ecommerce-frontend .
+docker run -d -p 5173:80 ecommerce-frontend
+
+
+Step5: push docker image into dockerhub
+
+docker images
+docker tag ecommerce-frontend drsuneethabulla/ecommerce-frontend:latest
+docker push drsuneethabulla/ecommerce-frontend:latest
+
+
+
